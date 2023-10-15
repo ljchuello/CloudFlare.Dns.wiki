@@ -11,3 +11,15 @@ CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAut
 // Get
 List<Record> listRecords = await cloudFlareDnsClient.Record.Get();
 ```
+
+## Get One
+
+This returns a DNS record, and in the event that it doesn't exist, it will return an empty object
+
+```csharp
+// Client
+CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAuthEmail, zoneIdentifier);
+
+// Get
+Record record = await cloudFlareDnsClient.Record.Get("d112be0dbe9b8645b101170a97ea4116");
+```
