@@ -1,3 +1,7 @@
+# Welcome to CloudFlare.Dns
+
+![CloudFlare.Dns](https://raw.githubusercontent.com/ljchuello/CloudFlare.Dns/master/icon_128.png)
+
 A C#/.NET library makes it easy to manage DNS records on the Cloudflare platform. This library is a valuable tool for managing DNS records in various contexts and applications
 
 # **Getting started**
