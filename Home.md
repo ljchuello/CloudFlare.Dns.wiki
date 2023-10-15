@@ -11,18 +11,13 @@ The first thing to do is to install the library via [NuGet Package](https://www.
 PM> Install-Package CloudFlare.Dns
 ```
 
-```csharp
-// Set token
-HetznerDotNet.ApiCore.ApiToken = "UltraPrivateSecretKeyCloudFlare";
-```
-
 # Example
 
 Once the API key is assigned, you can start making API calls (you only need to set the API key once) as per your need.
 
 ```csharp
 // Variables
-string xAuthKey = "UltraPrivateSecretKeyHetzner"; // Global API Key
+string xAuthKey = "UltraPrivateSecretKeyCloudFlare"; // Global API Key
 string xAuthEmail = "lalolanda@gmail.com"; // Domain owner email in cloudflare
 string zoneIdentifier = "Domain identifier"; // Domain identifier
 
