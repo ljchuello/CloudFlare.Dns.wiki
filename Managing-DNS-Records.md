@@ -52,8 +52,8 @@ We can change all the properties of the DNS record and even make it something en
 // Client
 CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAuthEmail, zoneIdentifier);
 
- // We obtain any zone
- Record record = await cloudFlareDnsClient.Record.Get("11e3cb78acc790d44e0bc29ec7f279d2");
+// We obtain any zone
+Record record = await cloudFlareDnsClient.Record.Get("11e3cb78acc790d44e0bc29ec7f279d2");
 
 // We change some of its fields
 record.Name = "change-subdomain.entecprois.com";
@@ -65,4 +65,22 @@ record.Comment = "Example of how to edit a DNS record";
 
 // We send for editing, and we receive the response in the form of an object.
 record = await cloudFlareDnsClient.Record.Update(record);
+```
+
+## Delete a DNS record
+
+The method that deletes a DNS record. This method does not return anything, in case of an error, it will throw an exception
+
+```csharp
+// Client
+CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAuthEmail, zoneIdentifier);
+
+// We obtain any zone
+Record record = await cloudFlareDnsClient.Record.Get("11e3cb78acc790d44e0bc29ec7f279d2");
+
+// It is deleted by passing the complete object as a parameter
+await cloudFlareDnsClient.Record.Delete(record.Id);
+
+// It can also be deleted by passing only the ID as a parameter
+await cloudFlareDnsClient.Record.Delete(record.Id);
 ```
