@@ -23,3 +23,21 @@ CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAut
 // Get
 Record record = await cloudFlareDnsClient.Record.Get("d112be0dbe9b8645b101170a97ea4116");
 ```
+
+## Create a DNS record
+
+With this function, we will be able to create a DNS record. Once executed, it will return the DNS record in the form of an object.
+
+```csharp
+// Client
+CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAuthEmail, zoneIdentifier);
+
+// New record dns
+Record record = await cloudFlareDnsClient.Record.Create(
+    "subdomain.entecprois.com", // The DNS name used for querying in the domain 
+    "8.8.8.8", // The destination of the DNS record
+    true, // Indicates whether the content will go through Cloudflare or not
+    RecordType.A, // Type of DNS record
+    120, // In seconds, specify the TTL (Time to Live)
+    comment: "Example to create"); // Comment, this parameter is optional
+```
