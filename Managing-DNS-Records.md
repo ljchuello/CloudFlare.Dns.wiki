@@ -36,8 +36,31 @@ CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAut
 Record record = await cloudFlareDnsClient.Record.Create(
     "subdomain.entecprois.com", // The DNS name used for querying in the domain 
     "8.8.8.8", // The destination of the DNS record
-    true, // Indicates whether the content will go through Cloudflare or not
+    true, // Proxy status | Indicates whether the content will go through Cloudflare or not
     RecordType.A, // Type of DNS record
     120, // In seconds, specify the TTL (Time to Live)
     comment: "Example to create"); // Comment, this parameter is optional
+```
+
+## Edit a DNS record
+
+With this function, we will be able to create a DNS record. Once executed, it will return the DNS record in the form of an object.
+
+```csharp
+// Client
+CloudFlareDnsClient cloudFlareDnsClient = new CloudFlareDnsClient(xAuthKey, xAuthEmail, zoneIdentifier);
+
+ // We obtain any zone
+ Record record = await cloudFlareDnsClient.Record.Get("11e3cb78acc790d44e0bc29ec7f279d2");
+
+// We change some of its fields
+record.Name = "change-subdomain.entecprois.com";
+record.Content = "google.com";
+record.Type = RecordType.CNAME;
+record.Proxied = false;
+record.Ttl = 60;
+record.Comment = "Example of how to edit a DNS record";
+
+// We send for editing, and we receive the response in the form of an object.
+record = await cloudFlareDnsClient.Record.Update(record);
 ```
