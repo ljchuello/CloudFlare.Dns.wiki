@@ -44,7 +44,9 @@ Record record = await cloudFlareDnsClient.Record.Create(
 
 ## Edit a DNS record
 
-With this function, we will be able to create a DNS record. Once executed, it will return the DNS record in the form of an object.
+With this function, we will be able to edit a DNS record. Once executed, it will return the DNS record in the form of an object.
+
+We can change all the properties of the DNS record and even make it something entirely different. Naturally, when modifying, the DNS record ID will remain the same
 
 ```csharp
 // Client
