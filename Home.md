@@ -13,7 +13,7 @@ PM> Install-Package CloudFlare.Dns
 
 ```csharp
 // Set token
-HetznerDotNet.ApiCore.ApiToken = "UltraPrivateSecretKeyHetzner";
+HetznerDotNet.ApiCore.ApiToken = "UltraPrivateSecretKeyCloudFlare";
 ```
 
 # Example
